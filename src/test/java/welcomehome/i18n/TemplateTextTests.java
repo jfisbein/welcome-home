@@ -52,7 +52,11 @@ class TemplateTextTests {
                     problems.add(template.name() + ": <" + element.tagName() + "> " + text.strip());
                 }
                 for (var attribute : TEXT_ATTRIBUTES) {
-                    if (!element.hasAttr("th:" + attribute) && WORD.matcher(element.attr(attribute)).find()) {
+                    var value = element.attr(attribute);
+                    for (var name : NAMES) {
+                        value = value.replace(name, "");
+                    }
+                    if (!element.hasAttr("th:" + attribute) && WORD.matcher(value).find()) {
                         problems.add(template.name() + ": " + attribute + "=\"" + element.attr(attribute) + "\"");
                     }
                 }

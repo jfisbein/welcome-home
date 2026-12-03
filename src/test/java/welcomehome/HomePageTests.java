@@ -149,6 +149,8 @@ class HomePageTests {
     void menuMarksTheCurrentSectionAndConfigurationLeadsToItsSections() {
         assertThat(home()).as("the home page is the list of locks")
                 .contains("<a href=\"/\" aria-current=\"page\">Cerraduras</a>", "href=\"/settings\"")
+                .as("the app's icon, the favicon, leads home too")
+                .contains("<li class=\"mark\"><a href=\"/\"><img src=\"/favicon.svg\" alt=\"welcome-home\"")
                 .doesNotContain("href=\"/settings/passkeys\"");
         assertThat(mvc.get().uri("/settings").with(SignedIn.owner(ALICE))).hasRedirectedUrl("/settings/nuki");
         assertThat(mvc.get().uri("/locks").with(SignedIn.owner(ALICE))).hasRedirectedUrl("/");
