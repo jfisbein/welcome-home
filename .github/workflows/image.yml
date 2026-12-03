@@ -32,8 +32,9 @@ jobs:
   # tests' dependencies, the browser. What it hands on is the jar it built and tested.
   build:
     runs-on: ubuntu-latest
-    # Four times what it takes: a run that hangs ends, with its log, rather than after GitHub's six hours.
-    timeout-minutes: 20
+    # The job's limit only backs up its steps' own: it must leave room for the wait for main's run, up to half an
+    # hour, which on 4.6.1's tag (2026-12-03) outlasted restore's limit of 10 minutes and cancelled the release.
+    timeout-minutes: 60
     permissions:
       contents: read
       # To ask whether this commit's tests have already passed (below).
@@ -45,6 +46,8 @@ jobs:
       # commit is not tested a second time, only built. Any other tag is tested here like everything else.
       - id: tested
         if: startsWith(github.ref, 'refs/tags/v')
+        # The script gives up after half an hour of waiting.
+        timeout-minutes: 35
         env:
           GH_TOKEN: ${{ github.token }}
         run: .github/scripts/tested_on_main.sh
@@ -78,6 +81,8 @@ jobs:
 
       - name: Build and test
         if: steps.tested.outputs.already != 'true'
+        # Four times what it takes: a run that hangs ends, with its log, rather than after GitHub's six hours.
+        timeout-minutes: 20
         # Two JVMs of tests, Gradle's share of the runner's four processors. Three took longer (2026-11-20: 238 s
         # against 214), as the databases and browsers they start need processors too.
         run: ./gradlew build
@@ -99,9 +104,8 @@ jobs:
   # takes less than waiting for build's. Like build, not for a version tag whose commit passed on main.
   restore:
     runs-on: ubuntu-latest
-    # It hung once with nothing to read (2026-11-20, cancelled after 15 minutes; the same commit passed when run
-    # again): a step that ends by its timeout keeps its log, which one cancelled by hand did not.
-    timeout-minutes: 10
+    # As build's: room for the wait for main's run, the steps' own limits below.
+    timeout-minutes: 45
     permissions:
       contents: read
       actions: read
@@ -110,6 +114,7 @@ jobs:
 
       - id: tested
         if: startsWith(github.ref, 'refs/tags/v')
+        timeout-minutes: 35
         env:
           GH_TOKEN: ${{ github.token }}
         run: .github/scripts/tested_on_main.sh
@@ -125,6 +130,9 @@ jobs:
 
       - name: Try backing up and restoring
         if: steps.tested.outputs.already != 'true'
+        # It hung once with nothing to read (2026-11-20, cancelled after 15 minutes; the same commit passed when run
+        # again): a step that ends by its timeout keeps its log, which one cancelled by hand did not.
+        timeout-minutes: 10
         run: |
           ./gradlew bootJar generateKeysets
           docker build --tag welcome-home:restore-test .
