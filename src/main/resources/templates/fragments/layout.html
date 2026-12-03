@@ -12,26 +12,31 @@
     <link rel="icon" th:href="@{/favicon.svg}" type="image/svg+xml">
     <link rel="apple-touch-icon" th:href="@{/apple-touch-icon.png}">
     <link rel="stylesheet" th:href="@{/css/pico.min.css}">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
     <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
 <!-- section: locks, settings or admin, the one the page belongs to; the home page is the list of locks. Not named "nav": a fragment
-     selector also matches elements by name, and this file has two navs. -->
+     selector also matches elements by name, and this file has two navs. The bar at the top holds the app's name and
+     signing out, the rail the sections, a column on the left or a bar at the bottom on a phone (app.css); each
+     section's icon is drawn by app.css from its address. -->
 <nav th:fragment="menu(section)" class="menu">
     <a href="#main" class="skip-link" th:text="#{nav.skip}">Saltar al contenido</a>
-    <ul><li><a th:href="@{/}"><strong>welcome-home</strong></a><small class="version" th:if="${appVersion}" th:text="${appVersion}">4.2.0</small></li></ul>
-    <ul>
+    <ul class="topbar">
+        <li class="brand"><a th:href="@{/}"><strong>welcome-home</strong></a><small class="version" th:if="${appVersion}" th:text="${appVersion}">4.2.0</small></li>
+        <li class="sign-out">
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="secondary" th:text="#{nav.sign-out}">Salir</button>
+            </form>
+        </li>
+    </ul>
+    <ul class="rail">
         <li><a th:href="@{/}" th:attr="aria-current=${section == 'locks'} ? 'page' : null"
                th:text="#{nav.locks}">Cerraduras</a></li>
         <li><a th:href="@{/settings}" th:attr="aria-current=${section == 'settings'} ? 'page' : null"
                th:text="#{nav.settings}">Configuración</a></li>
         <li th:if="${isAdmin}"><a th:href="@{/admin/owners}" th:attr="aria-current=${section == 'admin'} ? 'page' : null"
                                   th:text="#{nav.admin}">Administración</a></li>
-        <li>
-            <form th:action="@{/logout}" method="post">
-                <button type="submit" class="secondary" th:text="#{nav.sign-out}">Salir</button>
-            </form>
-        </li>
     </ul>
 </nav>
 <!-- Configuration's sections, each its own page; current: nuki, preferences, notifications, passkeys, activity or

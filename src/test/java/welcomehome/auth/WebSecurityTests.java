@@ -41,8 +41,12 @@ class WebSecurityTests {
     }
 
     @Test
-    void stylesAndScriptsArePublic() {
+    void stylesScriptsAndFontsArePublic() {
         assertThat(mvc.get().uri("/css/pico.min.css")).hasStatusOk();
+        assertThat(mvc.get().uri("/css/theme.css")).hasStatusOk();
+        // Not public, the sign-in page's request for a font would be the page signing in leads to.
+        assertThat(mvc.get().uri("/fonts/public-sans-latin-wght-normal.woff2")).hasStatusOk();
+        assertThat(mvc.get().uri("/fonts/jetbrains-mono-latin-wght-normal.woff2")).hasStatusOk();
         assertThat(mvc.get().uri("/js/webauthn.js")).hasStatusOk();
         assertThat(mvc.get().uri("/js/login.js")).hasStatusOk();
     }

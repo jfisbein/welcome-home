@@ -1,0 +1,217 @@
+/* The look of the app: its type, its colors in light and dark, and Pico's variables set from them, so that every
+   element Pico draws follows them with no class of ours. Loaded after Pico and before app.css, which uses the same
+   tokens (--wh-*) for what Pico has no variable for: the rail, the bar at the top, the cards.
+
+   The palette is Nord's (https://www.nordtheme.com, MIT): its polar night greys for the dark theme, its snow storm
+   for the light one, a scale of its frost blue as the primary, and its aurora colors for the states in dark. Public
+   Sans for the text and JetBrains Mono for what is read as typed (versions, IP addresses), both under the SIL Open
+   Font License (fonts/OFL-*.txt), served from here, so that no page asks a font host for them. */
+
+@font-face {
+    font-family: "Public Sans";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+:root {
+    --pico-font-family-sans-serif: "Public Sans", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
+        var(--pico-font-family-emoji);
+    --pico-font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+        var(--pico-font-family-emoji);
+    --pico-border-radius: 0.5rem;
+    --pico-form-element-spacing-vertical: 0.5rem;
+    --pico-form-element-spacing-horizontal: 0.75rem;
+
+    /* The shell: the rail on the left, the bar at the top. */
+    --wh-rail-width: 6.75rem;
+    --wh-topbar-height: 3rem;
+    --wh-tabbar-height: 3.75rem;
+}
+
+/* An owner's pages are dense, as tools are: 14 px for text. A guest's page, the sign-in and the invitation keep
+   Pico's size, as they are read on a phone at the door. */
+:root:has(nav.menu) {
+    --pico-font-size: 87.5%;
+}
+
+/* Light, the default when neither the cookie nor the system asks for dark. */
+:root:not([data-theme="dark"]),
+[data-theme="light"] {
+    --wh-bg: #f2f6fb;
+    --wh-surface: #ffffff;
+    --wh-elevated: #e5e9f0;
+    --wh-border: #d3e0ec;
+    --wh-border-muted: #e5e9f0;
+    --wh-border-accented: #b8c9da;
+    --wh-text: #2e3440;
+    --wh-text-highlighted: #143147;
+    --wh-text-toned: #434f61;
+    --wh-text-muted: #57687e;
+    --wh-primary: #265a81;
+    --wh-primary-hover: #1d4563;
+    --wh-primary-inverse: #ffffff;
+    --wh-primary-focus: rgba(38, 90, 129, 0.35);
+    --wh-chip: #eff6fb;
+    --wh-chip-line: #b3d3e8;
+    --wh-chip-text: #1d4563;
+    --wh-rail: #143147;
+    --wh-rail-text: #b3d3e8;
+    --wh-rail-active: #265a81;
+    --wh-rail-line: #265a81;
+    --wh-ok: #3f7d4e;
+    --wh-ok-bg: #dcefe0;
+    --wh-ok-text: #24552f;
+    --wh-bad: #b1492f;
+    --wh-bad-bg: #f6dcd5;
+    --wh-bad-text: #6e2a1a;
+    --wh-pending: #a8641a;
+    --wh-pending-bg: #f6e7cf;
+    --wh-pending-text: #6b3f0c;
+}
+
+/* Dark: the cookie's choice, or the system's when there is no cookie. */
+[data-theme="dark"] {
+    --wh-bg: #242933;
+    --wh-surface: #2e3440;
+    --wh-elevated: #3b4252;
+    --wh-border: #434c5e;
+    --wh-border-muted: #3b4252;
+    --wh-border-accented: #4c566a;
+    --wh-text: #eceff4;
+    --wh-text-highlighted: #e5e9f0;
+    --wh-text-toned: #d8dee9;
+    --wh-text-muted: #a3b1c6;
+    --wh-primary: #8dbcdc;
+    --wh-primary-hover: #b3d3e8;
+    --wh-primary-inverse: #143147;
+    --wh-primary-focus: rgba(141, 188, 220, 0.4);
+    --wh-chip: #2b3b4f;
+    --wh-chip-line: #3f5f80;
+    --wh-chip-text: #b3d3e8;
+    --wh-rail: #1b202a;
+    --wh-rail-text: #b3d3e8;
+    --wh-rail-active: #2f6f9f;
+    --wh-rail-line: #3b4252;
+    --wh-ok: #a3be8c;
+    --wh-ok-bg: #344a3a;
+    --wh-ok-text: #a3be8c;
+    --wh-bad: #dc9a86;
+    --wh-bad-bg: #4d3336;
+    --wh-bad-text: #e7a9a0;
+    --wh-pending: #ebcb8b;
+    --wh-pending-bg: #4d4330;
+    --wh-pending-text: #ebcb8b;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --wh-bg: #242933;
+        --wh-surface: #2e3440;
+        --wh-elevated: #3b4252;
+        --wh-border: #434c5e;
+        --wh-border-muted: #3b4252;
+        --wh-border-accented: #4c566a;
+        --wh-text: #eceff4;
+        --wh-text-highlighted: #e5e9f0;
+        --wh-text-toned: #d8dee9;
+        --wh-text-muted: #a3b1c6;
+        --wh-primary: #8dbcdc;
+        --wh-primary-hover: #b3d3e8;
+        --wh-primary-inverse: #143147;
+        --wh-primary-focus: rgba(141, 188, 220, 0.4);
+        --wh-chip: #2b3b4f;
+        --wh-chip-line: #3f5f80;
+        --wh-chip-text: #b3d3e8;
+        --wh-rail: #1b202a;
+        --wh-rail-text: #b3d3e8;
+        --wh-rail-active: #2f6f9f;
+        --wh-rail-line: #3b4252;
+        --wh-ok: #a3be8c;
+        --wh-ok-bg: #344a3a;
+        --wh-ok-text: #a3be8c;
+        --wh-bad: #dc9a86;
+        --wh-bad-bg: #4d3336;
+        --wh-bad-text: #e7a9a0;
+        --wh-pending: #ebcb8b;
+        --wh-pending-bg: #4d4330;
+        --wh-pending-text: #ebcb8b;
+    }
+}
+
+/* Pico's variables from the tokens, in both themes: the selectors are Pico's own, so that these win over its
+   values for each theme by coming later. */
+:root:not([data-theme="dark"]),
+[data-theme="light"],
+[data-theme="dark"],
+:root:not([data-theme]) {
+    --pico-background-color: var(--wh-bg);
+    --pico-color: var(--wh-text);
+    --pico-text-selection-color: var(--wh-primary-focus);
+    --pico-muted-color: var(--wh-text-muted);
+    --pico-muted-border-color: var(--wh-border-muted);
+    --pico-primary: var(--wh-primary);
+    --pico-primary-background: var(--wh-primary);
+    --pico-primary-border: var(--wh-primary);
+    --pico-primary-underline: var(--wh-primary-focus);
+    --pico-primary-hover: var(--wh-primary-hover);
+    --pico-primary-hover-background: var(--wh-primary-hover);
+    --pico-primary-hover-border: var(--wh-primary-hover);
+    --pico-primary-hover-underline: var(--wh-primary-hover);
+    --pico-primary-focus: var(--wh-primary-focus);
+    --pico-primary-inverse: var(--wh-primary-inverse);
+    --pico-secondary: var(--wh-text-toned);
+    --pico-secondary-hover: var(--wh-text-highlighted);
+    --pico-secondary-underline: var(--wh-border-accented);
+    --pico-secondary-hover-underline: var(--wh-text-highlighted);
+    --pico-contrast: var(--wh-text-highlighted);
+    --pico-contrast-background: var(--wh-text-highlighted);
+    --pico-contrast-border: var(--wh-text-highlighted);
+    --pico-contrast-hover: var(--wh-text);
+    --pico-contrast-hover-background: var(--wh-text);
+    --pico-contrast-hover-border: var(--wh-text);
+    --pico-contrast-inverse: var(--wh-surface);
+    --pico-h1-color: var(--wh-text-highlighted);
+    --pico-h2-color: var(--wh-text-highlighted);
+    --pico-h3-color: var(--wh-text-highlighted);
+    --pico-h4-color: var(--wh-text);
+    --pico-h5-color: var(--wh-text);
+    --pico-h6-color: var(--wh-text-toned);
+    --pico-mark-background-color: var(--wh-pending-bg);
+    --pico-mark-color: var(--wh-pending-text);
+    --pico-ins-color: var(--wh-ok);
+    --pico-del-color: var(--wh-bad);
+    --pico-table-border-color: var(--wh-border-muted);
+    --pico-code-background-color: var(--wh-elevated);
+    --pico-code-color: var(--wh-text-toned);
+    --pico-card-background-color: var(--wh-surface);
+    --pico-card-sectioning-background-color: var(--wh-bg);
+    --pico-card-border-color: var(--wh-border);
+    --pico-card-box-shadow: none;
+    --pico-form-element-background-color: var(--wh-surface);
+    --pico-form-element-selected-background-color: var(--wh-elevated);
+    --pico-form-element-border-color: var(--wh-border-accented);
+    --pico-form-element-color: var(--wh-text);
+    --pico-form-element-placeholder-color: var(--wh-text-muted);
+    --pico-form-element-active-background-color: var(--wh-surface);
+    --pico-form-element-active-border-color: var(--wh-primary);
+    --pico-form-element-focus-color: var(--wh-primary-focus);
+    --pico-form-element-invalid-border-color: var(--wh-bad);
+    --pico-form-element-invalid-active-border-color: var(--wh-bad);
+    --pico-form-element-invalid-focus-color: var(--wh-bad);
+    --pico-form-element-valid-border-color: var(--wh-ok);
+    --pico-form-element-valid-active-border-color: var(--wh-ok);
+    --pico-form-element-valid-focus-color: var(--wh-ok);
+    --pico-switch-background-color: var(--wh-border-accented);
+    --pico-switch-checked-background-color: var(--wh-primary);
+    --pico-switch-color: var(--wh-surface);
+}

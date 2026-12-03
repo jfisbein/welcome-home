@@ -89,7 +89,7 @@ class SecurityConfiguration {
         http
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers("/login", "/invite/**", "/email/verify/**", "/o/**", "/api/open",
-                                "/css/**", "/js/**",
+                                "/css/**", "/js/**", "/fonts/**",
                                 "/favicon.ico", "/favicon.svg", "/apple-touch-icon.png", "/actuator/health",
                                 // The error page, for a guest's error on a public route; an unknown URL still
                                 // sends a visitor who is not signed in to /login, so no route shows it exists.
