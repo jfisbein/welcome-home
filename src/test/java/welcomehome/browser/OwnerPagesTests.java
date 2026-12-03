@@ -217,19 +217,28 @@ class OwnerPagesTests extends BrowserTest {
         var pin = page.locator("#link-pin");
         var eye = page.locator("button[data-reveal=link-pin]");
 
+        var open = eye.locator(".eye-open");
+        var crossedOut = eye.locator(".eye-closed");
+
         assertThat(eye).isVisible();
         assertThat(pin).hasAttribute("type", "password");
+        assertThat(crossedOut).isVisible();
+        assertThat(open).isHidden();
         pin.fill("4821");
 
         eye.click();
         assertThat(pin).hasAttribute("type", "text");
         assertThat(eye).hasAttribute("aria-pressed", "true");
         assertThat(eye).hasAttribute("aria-label", "Ocultar el PIN");
+        assertThat(open).isVisible();
+        assertThat(crossedOut).isHidden();
         assertThat(pin).hasValue("4821");
 
         eye.click();
         assertThat(pin).hasAttribute("type", "password");
         assertThat(eye).hasAttribute("aria-label", "Mostrar el PIN");
+        assertThat(crossedOut).isVisible();
+        assertThat(open).isHidden();
     }
 
     /** "Did my guest get in?", asked from a phone: the answer was a column off the screen. */
