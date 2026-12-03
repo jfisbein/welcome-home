@@ -219,8 +219,6 @@ nav.sections [aria-current="page"] {
     --wh-icon-settings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/g%3E%3C/svg%3E");
     --wh-icon-admin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='M6.376 18.91a6 6 0 0 1 11.249.003'/%3E%3Ccircle cx='12' cy='11' r='4'/%3E%3C/g%3E%3C/svg%3E");
     --wh-icon-logout: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3C/svg%3E");
-    /* The app's mark: a house with its door, as in the favicon, in lines. */
-    --wh-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='black' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 30 32 9l24 21'/%3E%3Cpath d='M15 25v29h34V25'/%3E%3Cpath d='M26 54V38h12v16'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* The shell of an owner's pages: a bar across the top with the app's name, its release and signing out, and the
@@ -329,14 +327,24 @@ nav.menu ul.rail {
     background: var(--wh-rail);
 }
 
-/* The mark at the top of the rail, as the reference of the app's shell. Its name, which leads home, is in the bar. */
-nav.menu ul.rail::before {
-    content: "";
-    flex: none;
-    height: 2rem;
-    margin: 0.125rem 0 0.75rem;
-    background-color: #ffffff;
-    mask: var(--wh-mark) center / 2rem no-repeat;
+/* The app's icon at the top of the rail, the favicon itself, leading home as Cerraduras does: drawn apart, it read as a
+   button for the home page that was not one. */
+nav.menu ul.rail li.mark {
+    margin-bottom: 0.5rem;
+}
+
+nav.menu ul.rail li.mark a {
+    padding: 0.25rem 0;
+}
+
+nav.menu ul.rail li.mark a::before {
+    content: none;
+}
+
+nav.menu ul.rail li.mark img {
+    display: block;
+    width: 2.25rem;
+    height: 2.25rem;
 }
 
 nav.menu ul.rail a {
@@ -410,7 +418,7 @@ nav.menu ul.rail a:focus-visible {
         overflow: visible;
     }
 
-    nav.menu ul.rail::before {
+    nav.menu ul.rail li.mark {
         display: none;
     }
 
