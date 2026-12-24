@@ -61,7 +61,7 @@ dependencies {
         }
     }
     // Nuki Web API stand-in; the standalone jar shades its Jetty, so it does not clash with Spring's.
-    testImplementation("org.wiremock:wiremock-standalone:3.13.2")
+    testImplementation("org.wiremock:wiremock-standalone:3.13.3")
     // SMTP server stand-in for the owners' notifications.
     testImplementation("com.icegreen:greenmail:2.1.17")
     // Parses the templates for TemplateTextTests, which finds text that is not in the bundles.
